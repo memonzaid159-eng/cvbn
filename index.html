@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASER Technology — Innovation That Powers Your Future</title>
+<meta name="description" content="ASER Technology: premium laptops, gaming rigs, AI devices and business solutions engineered for what's next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<style>
+:root{
+  --void:#05100b;
+  --void-2:#081912;
+  --forest:#0c2018;
+  --forest-2:#10281e;
+  --glass:rgba(230,255,244,0.045);
+  --glass-brd:rgba(180,255,214,0.14);
+  --silver:#aebcb4;
+  --silver-dim:#7d8f86;
+  --white:#eef5f0;
+  --neon:#4dffa3;
+  --neon-2:#7dffc0;
+  --neon-dim:#2ecc81;
+  --danger:#ff6b6b;
+  --gold:#ffcf66;
+  --r-sm:10px;
+  --r-md:16px;
+  --r-lg:26px;
+  --font-d:'Poppins', sans-serif;
+  --font-b:'Inter', sans-serif;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);
+  color:var(--white);
+  font-family:var(--font-b);
+  overflow-x:hidden;
+  line-height:1.5;
+}
+body.light{
+  --void:#f4f8f5;
+  --void-2:#eaf1ec;
+  --forest:#ffffff;
+  --forest-2:#f0f6f2;
+  --glass:rgba(10,40,25,0.04);
+  --glass-brd:rgba(10,60,35,0.12);
+  --silver:#4c5b52;
+  --silver-dim:#7a8a80;
+  --white:#0c1f15;
+}
+::selection{background:var(--neon); color:#03150c;}
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+img{max-width:100%; display:block;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+.container{width:100%; max-width:1320px; margin:0 auto; padding:0 32px;}
+h1,h2,h3,h4{font-family:var(--font-d); line-height:1.12; letter-spacing:-0.01em;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-b); font-size:12.5px; font-weight:600;
+  letter-spacing:0.16em; text-transform:uppercase; color:var(--neon-2);
+  margin-bottom:16px;
+}
+
+/* ===== Power Node signature glyph ===== */
+.node{
+  width:8px; height:8px; position:relative; flex-shrink:0;
+}
+.node::before{
+  content:''; position:absolute; inset:-4px;
+  background:var(--neon); clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  box-shadow:0 0 10px 1px var(--neon);
+}
+.node-lg{
+  width:120px; height:120px; position:relative;
+}
+.node-lg svg{width:100%; height:100%; overflow:visible;}
+.node-lg .hex{fill:none; stroke:var(--neon); stroke-width:1.4; filter:drop-shadow(0 0 8px rgba(77,255,163,.65));}
+.node-lg .hex.inner{stroke:var(--silver); opacity:.5;}
+.node-lg .ping{transform-origin:center; animation:pingring 3s var(--ease) infinite;}
+@keyframes pingring{
+  0%{transform:scale(.7); opacity:0;}
+  20%{opacity:.9;}
+  100%{transform:scale(1.9); opacity:0;}
+}
+
+/* ===== Preloader ===== */
+#preloader{
+  position:fixed; inset:0; background:var(--void); z-index:9999;
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity .7s var(--ease), visibility .7s var(--ease);
+}
+#preloader.done{opacity:0; visibility:hidden;}
+.pre-wrap{display:flex; flex-direction:column; align-items:center; gap:22px;}
+.pre-mark{font-family:var(--font-d); font-weight:700; font-size:15px; letter-spacing:.4em; color:var(--silver);}
+.pre-bar{width:180px; height:2px; background:rgba(255,255,255,.08); overflow:hidden; border-radius:2px;}
+.pre-bar::after{
+  content:''; display:block; height:100%; width:40%; background:linear-gradient(90deg,transparent,var(--neon),transparent);
+  animation:preload 1.1s ease-in-out infinite;
+}
+@keyframes preload{0%{transform:translateX(-120%);} 100%{transform:translateX(340%);}}
+
+/* ===== Background ambience ===== */
+.grain-grid{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(125,255,192,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,255,192,.035) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 70% 50% at 50% 0%, black, transparent 75%);
+}
+body.light .grain-grid{opacity:.4;}
+
+/* ===== Nav ===== */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  transition:.4s var(--ease);
+}
+.nav-inner{
+  margin:14px auto 0; max-width:1320px; padding:0 20px;
+}
+.nav-bar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:13px 20px; border-radius:999px;
+  background:rgba(8,20,15,.55); backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid var(--glass-brd);
+  transition:.4s var(--ease);
+}
+body.light .nav-bar{background:rgba(255,255,255,.65);}
+header.scrolled .nav-bar{padding:9px 20px; background:rgba(6,16,12,.78);}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-d); font-weight:700; font-size:19px; letter-spacing:.02em;}
+.logo .mark{
+  width:30px; height:30px; border-radius:8px; position:relative;
+  background:linear-gradient(145deg,var(--neon),var(--neon-dim));
+  display:grid; place-items:center; box-shadow:0 0 18px rgba(77,255,163,.55);
+}
+.logo .mark span{width:9px; height:9px; background:var(--void); clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
+.logo b{color:var(--white);}
+.logo .dim{color:var(--silver); font-weight:500; font-size:12px; letter-spacing:.14em; display:block; margin-top:-2px;}
+
+.nav-links{display:flex; align-items:center; gap:2px;}
+.nav-item{position:relative;}
+.nav-link{
+  display:flex; align-items:center; gap:5px; padding:10px 15px; font-size:14px; font-weight:500;
+  color:var(--silver); border-radius:999px; transition:.25s;
+}
+.nav-link:hover, .nav-link.active{color:var(--white); background:var(--glass);}
+.nav-link i{width:14px; height:14px; transition:.25s;}
+.nav-item:hover .nav-link i{transform:rotate(180deg);}
+
+.mega{
+  position:absolute; top:calc(100% + 14px); left:50%; transform:translateX(-50%) translateY(6px);
+  width:640px; padding:22px; border-radius:var(--r-lg);
+  background:rgba(10,24,18,.92); backdrop-filter:blur(22px);
+  border:1px solid var(--glass-brd); box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+  opacity:0; visibility:hidden; transition:.28s var(--ease);
+  display:grid; grid-template-columns:1.3fr 1fr; gap:22px;
+}
+body.light .mega{background:rgba(255,255,255,.96);}
+.nav-item:hover .mega{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+.mega-col-title{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--neon-2); margin-bottom:12px;}
+.mega-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px 14px;}
+.mega-link{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; font-size:13.5px; color:var(--silver); transition:.2s;}
+.mega-link:hover{background:var(--glass); color:var(--white); transform:translateX(3px);}
+.mega-link i{width:16px; height:16px; color:var(--neon);}
+.mega-promo{
+  border-radius:16px; padding:18px; background:linear-gradient(160deg, var(--forest-2), var(--forest));
+  border:1px solid var(--glass-brd); display:flex; flex-direction:column; justify-content:space-between;
+}
+.mega-promo b{font-family:var(--font-d); font-size:15px; display:block; margin-bottom:6px;}
+.mega-promo p{font-size:12.5px; color:var(--silver); margin-bottom:14px;}
+.mega-promo .pill{align-self:flex-start;}
+
+.nav-actions{display:flex; align-items:center; gap:4px;}
+.icon-btn{
+  width:38px; height:38px; display:grid; place-items:center; border-radius:999px;
+  color:var(--silver); position:relative; transition:.2s;
+}
+.icon-btn:hover{background:var(--glass); color:var(--white);}
+.icon-btn i{width:18px; height:18px;}
+.badge{
+  position:absolute; top:2px; right:2px; width:15px; height:15px; border-radius:50%;
+  background:var(--neon); color:#03150c; font-size:9px; font-weight:700; display:grid; place-items:center;
+}
+.pill{
+  display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:999px;
+  font-size:13.5px; font-weight:600; white-space:nowrap;
+  background:linear-gradient(135deg,var(--neon),var(--neon-dim)); color:#03150c;
+  box-shadow:0 8px 24px -6px rgba(77,255,163,.55);
+  transition:.3s var(--ease);
+}
+.pill:hover{transform:translateY(-2px); box-shadow:0 14px 30px -6px rgba(77,255,163,.7);}
+.pill.ghost{
+  background:transparent; color:var(--white); box-shadow:none;
+  border:1px solid var(--glass-brd);
+}
+.pill.ghost:hover{background:var(--glass); border-color:var(--neon);}
+.pill i{width:15px; height:15px;}
+
+.burger{display:none; width:38px; height:38px; place-items:center; border-radius:999px; color:var(--white);}
+
+/* search overlay */
+.search-ov{
+  position:fixed; inset:0; z-index:1200; background:rgba(3,10,7,.85); backdrop-filter:blur(6px);
+  display:flex; align-items:flex-start; justify-content:center; padding-top:12vh;
+  opacity:0; visibility:hidden; transition:.3s var(--ease);
+}
+.search-ov.open{opacity:1; visibility:visible;}
+.search-box{width:min(640px,90vw); display:flex; flex-direction:column; gap:14px;}
+.search-field{
+  display:flex; align-items:center; gap:14px; background:var(--forest-2); border:1px solid var(--glass-brd);
+  border-radius:16px; padding:16px 20px;
+}
+.search-field input{flex:1; background:none; border:none; outline:none; color:var(--white); font-size:17px; font-family:var(--font-b);}
+.search-field i{width:20px; height:20px; color:var(--neon);}
+.search-field .mic{color:var(--silver); transition:.2s;}
+.search-field .mic:hover, .search-field .mic.listening{color:var(--neon);}
+.search-field .mic.listening{animation:micpulse 1s ease-in-out infinite;}
+@keyframes micpulse{0%,100%{opacity:1;} 50%{opacity:.4;}}
+.search-tags{display:flex; gap:9px; flex-wrap:wrap;}
+.search-tags span{font-size:12.5px; padding:7px 13px; border-radius:999px; border:1px solid var(--glass-brd); color:var(--silver);}
+.search-close{align-self:center; margin-top:6px; color:var(--silver); font-size:13px;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative; min-height:100vh; display:flex; align-items:center;
+  padding:150px 0 90px; overflow:hidden;
+}
+.hero-glow{
+  position:absolute; top:-10%; right:-10%; width:60vw; height:60vw; max-width:900px; max-height:900px;
+  background:radial-gradient(circle, rgba(77,255,163,.16), transparent 65%); pointer-events:none; z-index:0;
+}
+.hero-glow.b{top:auto; right:auto; bottom:-20%; left:-15%; background:radial-gradient(circle, rgba(46,204,129,.1), transparent 65%);}
+.hero-grid{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;}
+.hero-eyebrow{display:flex; align-items:center; gap:10px;}
+.hero h1{
+  font-size:clamp(38px,5.2vw,68px); font-weight:700; margin-bottom:22px;
+}
+.hero h1 .line{display:block; overflow:hidden;}
+.hero h1 .word{display:inline-block; opacity:0; transform:translateY(115%); animation:wordUp .8s var(--ease) forwards;}
+.hero h1 .accent{background:linear-gradient(100deg,var(--neon-2),var(--neon)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+@keyframes wordUp{to{opacity:1; transform:translateY(0);}}
+.hero p.lead{
+  font-size:18px; color:var(--silver); max-width:520px; margin-bottom:34px;
+  opacity:0; animation:fadeUp .8s var(--ease) forwards; animation-delay:.7s;
+}
+.hero-cta{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:46px; opacity:0; animation:fadeUp .8s var(--ease) forwards; animation-delay:.85s;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+.hero-mini-stats{display:flex; gap:34px; opacity:0; animation:fadeUp .8s var(--ease) forwards; animation-delay:1s;}
+.hero-mini-stats div b{display:block; font-family:var(--font-d); font-size:24px; font-weight:700; color:var(--white);}
+.hero-mini-stats div span{font-size:12.5px; color:var(--silver-dim);}
+
+.hero-stage{position:relative; height:560px; display:grid; place-items:center;}
+.stage-glass{
+  position:relative; width:100%; max-width:440px; height:100%; border-radius:32px;
+  background:linear-gradient(160deg, var(--glass), transparent);
+  border:1px solid var(--glass-brd); backdrop-filter:blur(6px);
+  display:grid; place-items:center; overflow:visible;
+  animation:floaty 6s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+@keyframes floaty{0%,100%{transform:translateY(0px);} 50%{transform:translateY(-16px);}}
+.stage-node{position:absolute; top:-56px; left:50%; transform:translateX(-50%);}
+.stage-ring{position:absolute; inset:14%; border-radius:50%; border:1px dashed rgba(77,255,163,.25); animation:spin 26s linear infinite;}
+.stage-ring.r2{inset:2%; animation-duration:40s; animation-direction:reverse; border-color:rgba(174,188,180,.16);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.device{filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));}
+.float-chip{
+  position:absolute; padding:11px 15px; border-radius:14px; background:rgba(10,24,18,.85); backdrop-filter:blur(14px);
+  border:1px solid var(--glass-brd); font-size:12.5px; display:flex; align-items:center; gap:9px;
+  box-shadow:0 20px 40px -14px rgba(0,0,0,.6); animation:chipfloat 5s ease-in-out infinite;
+}
+body.light .float-chip{background:rgba(255,255,255,.9);}
+.float-chip i{width:15px; height:15px; color:var(--neon);}
+.float-chip.c1{top:12%; left:-6%; animation-delay:0s;}
+.float-chip.c2{bottom:16%; right:-8%; animation-delay:1.2s;}
+.float-chip.c3{bottom:2%; left:4%; animation-delay:2.4s;}
+@keyframes chipfloat{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+.scroll-cue{
+  position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column;
+  align-items:center; gap:8px; font-size:11px; letter-spacing:.14em; color:var(--silver-dim); text-transform:uppercase;
+}
+.scroll-cue .stick{width:1px; height:34px; background:linear-gradient(var(--neon), transparent); position:relative; overflow:hidden;}
+.scroll-cue .stick::after{content:''; position:absolute; top:0; left:0; right:0; height:10px; background:var(--neon); animation:scrolldown 1.8s ease-in-out infinite;}
+@keyframes scrolldown{0%{transform:translateY(-10px);} 100%{transform:translateY(44px);}}
+
+/* ===== reveal ===== */
+.reveal{opacity:0; transform:translateY(34px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal.in{opacity:1; transform:translateY(0);}
+.stagger.in > *{transition-delay:calc(var(--i) * 90ms);}
+
+/* ===== Section shell ===== */
+section{position:relative; z-index:1; padding:110px 0;}
+.section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:52px; flex-wrap:wrap;}
+.section-head h2{font-size:clamp(28px,3.4vw,42px); font-weight:700;}
+.section-head p{color:var(--silver); max-width:440px; margin-top:10px; font-size:15px;}
+.section-link{display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--neon-2); border-bottom:1px solid transparent; padding-bottom:2px; transition:.2s;}
+.section-link:hover{border-color:var(--neon-2);}
+.section-link i{width:15px; height:15px;}
+
+/* ===== Trust marquee ===== */
+.trust{padding:56px 0; border-top:1px solid var(--glass-brd); border-bottom:1px solid var(--glass-brd);}
+.trust-label{text-align:center; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--silver-dim); margin-bottom:30px;}
+.marquee{overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent);}
+.marquee-track{display:flex; gap:70px; width:max-content; animation:scrollx 30s linear infinite;}
+@keyframes scrollx{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+.marquee span{font-family:var(--font-d); font-weight:700; font-size:22px; color:var(--silver-dim); letter-spacing:.03em; white-space:nowrap; opacity:.7;}
+
+/* ===== Stats ===== */
+.stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--glass-brd); border:1px solid var(--glass-brd); border-radius:var(--r-lg); overflow:hidden;}
+.stat-card{background:var(--void); padding:38px 28px; text-align:center;}
+body.light .stat-card{background:var(--forest);}
+.stat-card b{display:block; font-family:var(--font-d); font-size:42px; font-weight:700; color:var(--white); letter-spacing:-.02em;}
+.stat-card b .plus{color:var(--neon);}
+.stat-card span{font-size:13px; color:var(--silver-dim); margin-top:6px; display:block;}
+
+/* ===== Cards / Products ===== */
+.tabs{display:flex; gap:8px; margin-bottom:40px; flex-wrap:wrap;}
+.tab-btn{
+  padding:10px 18px; border-radius:999px; font-size:13.5px; font-weight:600; color:var(--silver);
+  border:1px solid var(--glass-brd); transition:.25s;
+}
+.tab-btn:hover{color:var(--white);}
+.tab-btn.active{background:var(--neon); color:#03150c; border-color:var(--neon);}
+
+.grid-products{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+.p-card{
+  position:relative; border-radius:var(--r-lg); background:linear-gradient(165deg,var(--forest-2),var(--forest));
+  border:1px solid var(--glass-brd); padding:22px; overflow:hidden;
+  transition:transform .35s var(--ease), border-color .35s;
+  transform-style:preserve-3d;
+}
+.p-card:hover{border-color:rgba(77,255,163,.4);}
+.p-card .tag{
+  position:absolute; top:18px; left:18px; z-index:2; font-size:10.5px; font-weight:700; letter-spacing:.06em;
+  padding:5px 10px; border-radius:999px; text-transform:uppercase;
+}
+.tag.new{background:var(--neon); color:#03150c;}
+.tag.hot{background:var(--danger); color:#fff;}
+.tag.sale{background:var(--gold); color:#241a00;}
+.p-card .fav-cmp{position:absolute; top:16px; right:16px; z-index:2; display:flex; flex-direction:column; gap:8px;}
+.p-card .fav-cmp button{width:32px; height:32px; border-radius:50%; background:rgba(6,16,12,.55); backdrop-filter:blur(6px); display:grid; place-items:center; color:var(--silver); transition:.2s;}
+.p-card .fav-cmp button:hover{color:var(--white); background:rgba(6,16,12,.8);}
+.p-card .fav-cmp button.active{color:var(--neon); }
+.p-card .fav-cmp button.active i{fill:var(--neon);}
+.p-card .fav-cmp button i{width:15px; height:15px;}
+.p-stage{
+  height:158px; display:grid; place-items:center; margin-bottom:16px; position:relative;
+  background:radial-gradient(circle at 50% 60%, rgba(77,255,163,.14), transparent 70%);
+}
+.p-stage svg{width:82%; filter:drop-shadow(0 14px 18px rgba(0,0,0,.5)); transition:transform .4s var(--ease);}
+.p-card:hover .p-stage svg{transform:translateY(-6px) scale(1.04);}
+.p-cat{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--neon-2); font-weight:600; margin-bottom:6px;}
+.p-name{font-family:var(--font-d); font-size:16.5px; font-weight:600; margin-bottom:6px;}
+.p-desc{font-size:12.8px; color:var(--silver); margin-bottom:12px; min-height:34px;}
+.p-feats{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+.p-feats span{font-size:10.6px; padding:4px 9px; border-radius:6px; background:var(--glass); border:1px solid var(--glass-brd); color:var(--silver);}
+.p-rating{display:flex; align-items:center; gap:6px; margin-bottom:14px; font-size:12px; color:var(--silver-dim);}
+.p-rating .stars{color:var(--gold); display:flex; gap:1px;}
+.p-rating .stars i{width:13px; height:13px; fill:var(--gold);}
+.p-foot{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.p-price{font-family:var(--font-d); font-size:19px; font-weight:700; color:var(--white);}
+.p-price .old{font-family:var(--font-b); font-size:12.5px; color:var(--silver-dim); text-decoration:line-through; font-weight:400; margin-left:6px;}
+.p-buy{display:flex; align-items:center; gap:7px; padding:9px 16px; border-radius:999px; background:var(--neon); color:#03150c; font-size:12.5px; font-weight:700; transition:.25s;}
+.p-buy:hover{background:var(--neon-2); transform:translateY(-2px);}
+.p-buy i{width:14px; height:14px;}
+
+.view-more-wrap{display:flex; justify-content:center; margin-top:46px;}
+
+/* ===== Gaming Zone ===== */
+.gaming{
+  background:radial-gradient(ellipse 80% 60% at 20% 20%, rgba(77,255,163,.1), transparent 60%),
+             radial-gradient(ellipse 70% 60% at 85% 80%, rgba(255,80,80,.08), transparent 55%),
+             var(--void-2);
+  border-radius:0; border-top:1px solid var(--glass-brd); border-bottom:1px solid var(--glass-brd);
+}
+.gaming-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+.rig{position:relative; height:420px; display:grid; place-items:center;}
+.rig svg{width:88%; filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));}
+.rig .rgb-ring{position:absolute; inset:6%; border-radius:26px; filter:blur(22px); opacity:.5; animation:rgbshift 6s linear infinite;}
+@keyframes rgbshift{
+  0%{background:radial-gradient(circle, #4dffa3, transparent 65%);}
+  33%{background:radial-gradient(circle, #7d9cff, transparent 65%);}
+  66%{background:radial-gradient(circle, #ff6bcb, transparent 65%);}
+  100%{background:radial-gradient(circle, #4dffa3, transparent 65%);}
+}
+.bench{margin-top:32px; display:flex; flex-direction:column; gap:14px;}
+.bench-row{display:grid; grid-template-columns:120px 1fr 54px; align-items:center; gap:14px; font-size:12.8px;}
+.bench-row span:first-child{color:var(--silver);}
+.bench-bar{height:8px; border-radius:999px; background:var(--glass); overflow:hidden; border:1px solid var(--glass-brd);}
+.bench-fill{height:100%; border-radius:999px; background:linear-gradient(90deg,var(--neon-dim),var(--neon)); width:0%; transition:width 1.4s var(--ease);}
+.bench-row span:last-child{text-align:right; font-weight:700; color:var(--white); font-family:var(--font-d);}
+.spec-chip-row{display:flex; gap:10px; flex-wrap:wrap; margin:24px 0 8px;}
+.spec-chip{display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:12px; background:var(--glass); border:1px solid var(--glass-brd); font-size:12.5px;}
+.spec-chip i{width:15px; height:15px; color:var(--neon);}
+
+/* ===== AI section ===== */
+.ai-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.ai-card{
+  padding:30px 26px; border-radius:var(--r-lg); background:var(--glass); border:1px solid var(--glass-brd);
+  transition:.3s var(--ease);
+}
+.ai-card:hover{transform:translateY(-6px); border-color:rgba(77,255,163,.4); box-shadow:0 24px 50px -20px rgba(77,255,163,.25);}
+.ai-icon{width:52px; height:52px; border-radius:14px; background:linear-gradient(150deg,var(--neon),var(--neon-dim)); display:grid; place-items:center; margin-bottom:20px; box-shadow:0 10px 26px -8px rgba(77,255,163,.6);}
+.ai-icon i{width:24px; height:24px; color:#03150c;}
+.ai-card h3{font-size:18px; font-weight:600; margin-bottom:10px;}
+.ai-card p{font-size:13.6px; color:var(--silver);}
+.ai-assist{
+  margin-top:60px; padding:38px; border-radius:var(--r-lg); display:grid; grid-template-columns:1fr auto; gap:30px; align-items:center;
+  background:linear-gradient(120deg, var(--forest-2), var(--forest)); border:1px solid var(--glass-brd);
+}
+.ai-assist h3{font-size:24px; margin-bottom:8px;}
+.ai-assist p{color:var(--silver); font-size:14.5px; max-width:480px;}
+.pulse-dot{width:11px; height:11px; border-radius:50%; background:var(--neon); box-shadow:0 0 0 0 rgba(77,255,163,.7); animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(77,255,163,.55);} 70%{box-shadow:0 0 0 14px rgba(77,255,163,0);} 100%{box-shadow:0 0 0 0 rgba(77,255,163,0);}}
+
+/* ===== Business ===== */
+.biz{background:var(--void-2); border-top:1px solid var(--glass-brd); border-bottom:1px solid var(--glass-brd);}
+.biz-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+.biz-list{display:flex; flex-direction:column; gap:22px; margin-top:28px;}
+.biz-item{display:flex; gap:16px;}
+.biz-item .node{margin-top:7px;}
+.biz-item h4{font-size:15.5px; font-weight:600; margin-bottom:4px;}
+.biz-item p{font-size:13px; color:var(--silver);}
+.biz-panel{border-radius:var(--r-lg); border:1px solid var(--glass-brd); background:linear-gradient(160deg,var(--forest-2),var(--forest)); padding:34px; position:relative; overflow:hidden;}
+.biz-panel .metric-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px;}
+.metric{padding:18px; border-radius:14px; background:var(--glass); border:1px solid var(--glass-brd);}
+.metric b{font-family:var(--font-d); font-size:26px; display:block;}
+.metric span{font-size:12px; color:var(--silver-dim);}
+
+/* ===== Reviews ===== */
+.review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.review-card{padding:26px; border-radius:var(--r-md); background:var(--glass); border:1px solid var(--glass-brd);}
+.review-stars{display:flex; gap:2px; color:var(--gold); margin-bottom:14px;}
+.review-stars i{width:15px; height:15px; fill:var(--gold);}
+.review-card p{font-size:14px; color:var(--silver); margin-bottom:20px;}
+.review-who{display:flex; align-items:center; gap:12px;}
+.avatar{width:38px; height:38px; border-radius:50%; background:linear-gradient(150deg,var(--neon),var(--forest)); display:grid; place-items:center; font-family:var(--font-d); font-weight:700; font-size:13px; color:#03150c;}
+.review-who b{font-size:13.5px; display:block;}
+.review-who span{font-size:11.5px; color:var(--silver-dim);}
+
+/* ===== Blog ===== */
+.blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.blog-card{border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--glass-brd); background:var(--forest-2); transition:.3s var(--ease);}
+.blog-card:hover{transform:translateY(-6px);}
+.blog-img{height:170px; display:flex; align-items:flex-end; padding:16px; position:relative;}
+.blog-img::before{content:''; position:absolute; inset:0; opacity:.9;}
+.blog-img.b1::before{background:linear-gradient(150deg,#123324,#0a1a12);}
+.blog-img.b2::before{background:linear-gradient(150deg,#1c2f22,#0a1a12);}
+.blog-img.b3::before{background:linear-gradient(150deg,#0f2a1e,#081812);}
+.blog-cat{position:relative; z-index:1; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:999px; background:rgba(77,255,163,.16); color:var(--neon-2); border:1px solid rgba(77,255,163,.3);}
+.blog-body{padding:20px;}
+.blog-body h4{font-size:15.5px; font-weight:600; margin-bottom:8px;}
+.blog-body p{font-size:12.8px; color:var(--silver); margin-bottom:14px;}
+.blog-meta{display:flex; justify-content:space-between; font-size:11.5px; color:var(--silver-dim);}
+
+/* ===== Newsletter ===== */
+.newsletter{
+  border-radius:var(--r-lg); padding:56px; text-align:center; position:relative; overflow:hidden;
+  background:linear-gradient(150deg,var(--forest-2),var(--forest)); border:1px solid var(--glass-brd);
+}
+.newsletter h2{font-size:clamp(24px,3vw,34px); margin-bottom:10px;}
+.newsletter p{color:var(--silver); margin-bottom:30px;}
+.news-form{display:flex; gap:10px; max-width:440px; margin:0 auto; flex-wrap:wrap; justify-content:center;}
+.news-form input{
+  flex:1; min-width:220px; padding:14px 18px; border-radius:999px; background:var(--void); border:1px solid var(--glass-brd);
+  color:var(--white); font-family:var(--font-b); font-size:14px; outline:none;
+}
+.news-form input:focus{border-color:var(--neon);}
+
+/* ===== Footer ===== */
+footer{padding:80px 0 0; border-top:1px solid var(--glass-brd);}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr; gap:36px; padding-bottom:56px;}
+.foot-brand p{font-size:13.3px; color:var(--silver); margin:16px 0 20px; max-width:280px;}
+.foot-col h5{font-size:13px; font-weight:600; letter-spacing:.04em; margin-bottom:16px; color:var(--white);}
+.foot-col ul li{margin-bottom:10px;}
+.foot-col ul li a{font-size:13.3px; color:var(--silver); transition:.2s;}
+.foot-col ul li a:hover{color:var(--neon-2);}
+.foot-social{display:flex; gap:10px; margin-top:16px;}
+.foot-social a{width:36px; height:36px; border-radius:50%; border:1px solid var(--glass-brd); display:grid; place-items:center; color:var(--silver); transition:.2s;}
+.foot-social a:hover{color:var(--neon); border-color:var(--neon);}
+.foot-social a i{width:16px; height:16px;}
+.foot-bottom{
+  border-top:1px solid var(--glass-brd); padding:22px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+}
+.foot-bottom p{font-size:12.3px; color:var(--silver-dim);}
+.foot-bottom .legal{display:flex; gap:20px;}
+.foot-bottom .legal a{font-size:12.3px; color:var(--silver-dim);}
+.foot-bottom .legal a:hover{color:var(--neon-2);}
+
+/* ===== Floating utilities ===== */
+.fab-stack{position:fixed; right:24px; bottom:24px; z-index:900; display:flex; flex-direction:column; gap:12px; align-items:flex-end;}
+.fab{width:50px; height:50px; border-radius:50%; display:grid; place-items:center; box-shadow:0 14px 30px -8px rgba(0,0,0,.5); transition:.25s var(--ease);}
+.fab:hover{transform:translateY(-3px) scale(1.05);}
+.fab.chat{background:linear-gradient(150deg,var(--neon),var(--neon-dim)); color:#03150c;}
+.fab.top{background:var(--forest-2); border:1px solid var(--glass-brd); color:var(--white); opacity:0; visibility:hidden; transform:translateY(10px);}
+.fab.top.show{opacity:1; visibility:visible; transform:translateY(0);}
+.fab i{width:20px; height:20px;}
+
+.chat-panel{
+  position:fixed; right:24px; bottom:88px; width:320px; border-radius:20px; z-index:901;
+  background:rgba(10,24,18,.96); backdrop-filter:blur(20px); border:1px solid var(--glass-brd);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.65); overflow:hidden;
+  opacity:0; visibility:hidden; transform:translateY(14px); transition:.3s var(--ease);
+}
+body.light .chat-panel{background:rgba(255,255,255,.98);}
+.chat-panel.open{opacity:1; visibility:visible; transform:translateY(0);}
+.chat-head{padding:16px 18px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--glass-brd);}
+.chat-head b{font-size:13.5px;}
+.chat-head span{font-size:11px; color:var(--neon-2); display:flex; align-items:center; gap:5px;}
+.chat-body{padding:16px 18px; font-size:13px; color:var(--silver); display:flex; flex-direction:column; gap:12px; max-height:220px; overflow:auto;}
+.chat-msg{background:var(--glass); border:1px solid var(--glass-brd); padding:10px 13px; border-radius:12px 12px 12px 2px; max-width:88%;}
+.chat-foot{padding:14px; border-top:1px solid var(--glass-brd); display:flex; gap:8px;}
+.chat-foot input{flex:1; background:var(--void); border:1px solid var(--glass-brd); border-radius:999px; padding:10px 14px; color:var(--white); font-size:12.5px; outline:none;}
+.chat-foot button{width:36px; height:36px; border-radius:50%; background:var(--neon); color:#03150c; display:grid; place-items:center;}
+.chat-foot button i{width:15px; height:15px;}
+
+/* toast */
+.toast{
+  position:fixed; left:50%; bottom:30px; transform:translateX(-50%) translateY(20px); z-index:1500;
+  background:var(--forest-2); border:1px solid var(--glass-brd); padding:13px 22px; border-radius:999px;
+  font-size:13px; display:flex; align-items:center; gap:10px; opacity:0; visibility:hidden; transition:.3s var(--ease);
+  box-shadow:0 20px 40px -14px rgba(0,0,0,.5);
+}
+.toast.show{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+.toast i{width:16px; height:16px; color:var(--neon);}
+
+/* ===== Responsive ===== */
+@media(max-width:1180px){
+  .grid-products{grid-template-columns:repeat(3,1fr);}
+  .ai-grid{grid-template-columns:repeat(3,1fr); }
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr 1fr 1fr;}
+}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-stage{height:420px; order:-1;}
+  .nav-links, .nav-actions .pill.ghost{display:none;}
+  .burger{display:grid;}
+  .gaming-grid, .biz-grid{grid-template-columns:1fr;}
+  .ai-grid, .review-grid, .blog-grid{grid-template-columns:repeat(2,1fr);}
+  .grid-products{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:640px){
+  .container{padding:0 18px;}
+  section{padding:74px 0;}
+  .hero{padding:120px 0 60px;}
+  .hero-mini-stats{gap:22px; flex-wrap:wrap;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .ai-grid, .review-grid, .blog-grid, .grid-products{grid-template-columns:1fr;}
+  .ai-assist{grid-template-columns:1fr; text-align:center;}
+  .ai-assist .pill{justify-self:center;}
+  .foot-grid{grid-template-columns:1fr 1fr; gap:30px;}
+  .newsletter{padding:36px 22px;}
+  .mega{width:88vw; left:0; transform:translateX(-4vw);}
+  .chat-panel{width:88vw; right:6vw;}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="pre-wrap">
+  <div class="pre-mark">ASER</div>
+  <div class="pre-bar"></div>
+</div></div>
+
+<div class="grain-grid"></div>
+
+<!-- NAV -->
+<header id="siteHeader">
+  <div class="nav-inner">
+    <nav class="nav-bar">
+      <a href="#home" class="logo"><span class="mark"><span></span></span><span><b>ASER</b><span class="dim">TECHNOLOGY</span></span></a>
+
+      <div class="nav-links">
+        <div class="nav-item">
+          <a class="nav-link active" href="#home">Home <i data-lucide="chevron-down"></i></a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="#products">Products <i data-lucide="chevron-down"></i></a>
+          <div class="mega">
+            <div>
+              <div class="mega-col-title">Shop by category</div>
+              <div class="mega-grid">
+                <a class="mega-link" href="#products"><i data-lucide="laptop"></i>Laptops</a>
+                <a class="mega-link" href="#gaming"><i data-lucide="gamepad-2"></i>Gaming Laptops</a>
+                <a class="mega-link" href="#products"><i data-lucide="cpu"></i>Desktop PCs</a>
+                <a class="mega-link" href="#gaming"><i data-lucide="monitor"></i>Gaming Monitors</a>
+                <a class="mega-link" href="#business"><i data-lucide="briefcase"></i>Business Solutions</a>
+                <a class="mega-link" href="#products"><i data-lucide="headphones"></i>Accessories</a>
+                <a class="mega-link" href="#ai"><i data-lucide="brain-circuit"></i>AI Devices</a>
+                <a class="mega-link" href="#products"><i data-lucide="tv-2"></i>Smart Displays</a>
+                <a class="mega-link" href="#products"><i data-lucide="projector"></i>Projectors</a>
+              </div>
+            </div>
+            <div class="mega-promo">
+              <div>
+                <b>Nova X14 Gaming</b>
+                <p>Liquid-cooled, RGB-tuned, built to push every frame.</p>
+              </div>
+              <a href="#gaming" class="pill">Enter Gaming Zone <i data-lucide="arrow-up-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="#gaming">Gaming Zone</a></div>
+        <div class="nav-item"><a class="nav-link" href="#ai">AI Technology</a></div>
+        <div class="nav-item"><a class="nav-link" href="#business">Business</a></div>
+        <div class="nav-item"><a class="nav-link" href="#blog">Blog</a></div>
+        <div class="nav-item"><a class="nav-link" href="#contact">Contact</a></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchOpen" aria-label="Search"><i data-lucide="search"></i></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+        <button class="icon-btn" aria-label="Account"><i data-lucide="user"></i></button>
+        <button class="icon-btn" id="wishNavBtn" aria-label="Wishlist"><i data-lucide="heart"></i><span class="badge" id="wishCount">0</span></button>
+        <button class="icon-btn" id="cartNavBtn" aria-label="Cart"><i data-lucide="shopping-cart"></i><span class="badge" id="cartCount">0</span></button>
+        <a href="#products" class="pill ghost" style="margin-left:6px;">Explore</a>
+        <button class="burger" id="burgerBtn"><i data-lucide="menu"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-ov" id="searchOv">
+  <div class="search-box">
+    <div class="search-field">
+      <i data-lucide="search"></i>
+      <input type="text" placeholder="Search laptops, GPUs, AI devices..." id="searchInput">
+      <button class="mic" id="micBtn" aria-label="Voice search"><i data-lucide="mic"></i></button>
+    </div>
+    <div class="search-tags">
+      <span>Nova X14</span><span>Gaming Monitors</span><span>AI Assistant</span><span>Business Laptops</span><span>Projectors</span>
+    </div>
+    <button class="search-close" id="searchClose">Press ESC or click to close</button>
+  </div>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow b"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow eyebrow"><span class="node"></span> Introducing the Nova Series</div>
+      <h1 aria-label="Next Generation Technology Starts Here">
+        <span class="line"><span class="word" style="animation-delay:.05s">Next</span> <span class="word" style="animation-delay:.15s">Generation</span></span>
+        <span class="line"><span class="word" style="animation-delay:.25s">Technology</span></span>
+        <span class="line"><span class="word accent" style="animation-delay:.35s">Starts</span> <span class="word accent" style="animation-delay:.45s">Here.</span></span>
+      </h1>
+      <p class="lead">ASER Technology engineers laptops, gaming rigs and AI‑driven devices for people who refuse to wait for the future. Precision hardware, intelligent software, built as one.</p>
+      <div class="hero-cta">
+        <a href="#products" class="pill">Explore Products <i data-lucide="arrow-up-right"></i></a>
+        <a href="#products" class="pill ghost">Shop Now <i data-lucide="shopping-bag"></i></a>
+        <a href="#about" class="pill ghost">Learn More <i data-lucide="play"></i></a>
+      </div>
+      <div class="hero-mini-stats">
+        <div><b data-count="42">0</b><span>Global Markets</span></div>
+        <div><b data-count="180">0</b><span>Awards Won</span></div>
+        <div><b data-count="99" data-suffix=".9%">0</b><span>Uptime SLA</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage-glass">
+        <div class="stage-ring"></div>
+        <div class="stage-ring r2"></div>
+        <div class="stage-node node-lg">
+          <svg viewBox="0 0 100 100"><polygon class="hex ping" points="50,4 92,27 92,73 50,96 8,73 8,27"/></svg>
+        </div>
+        <svg class="device" width="290" height="200" viewBox="0 0 290 200" fill="none">
+          <defs>
+            <linearGradient id="lapg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#123322"/><stop offset="1" stop-color="#04120b"/>
+            </linearGradient>
+            <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0d2417"/><stop offset="1" stop-color="#04120b"/>
+            </linearGradient>
+          </defs>
+          <rect x="40" y="10" width="210" height="130" rx="10" fill="url(#lapg)" stroke="#4dffa3" stroke-opacity=".5"/>
+          <rect x="52" y="22" width="186" height="106" rx="4" fill="url(#scr)"/>
+          <rect x="52" y="22" width="186" height="106" rx="4" fill="none" stroke="#4dffa3" stroke-opacity=".25"/>
+          <line x1="70" y1="45" x2="160" y2="45" stroke="#4dffa3" stroke-opacity=".55" stroke-width="2"/>
+          <line x1="70" y1="58" x2="140" y2="58" stroke="#7d8f86" stroke-opacity=".5" stroke-width="2"/>
+          <circle cx="200" cy="90" r="20" fill="none" stroke="#4dffa3" stroke-width="2" stroke-opacity=".6"/>
+          <path d="M20 150 L270 150 L255 168 L35 168 Z" fill="#0a1f16" stroke="#4dffa3" stroke-opacity=".3"/>
+        </svg>
+      </div>
+      <div class="float-chip c1"><i data-lucide="cpu"></i> Hyper‑Core X9</div>
+      <div class="float-chip c2"><i data-lucide="battery-charging"></i> 22h Battery</div>
+      <div class="float-chip c3"><i data-lucide="shield-check"></i> AI Secured</div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="stick"></div></div>
+</section>
+
+<!-- TRUST MARQUEE -->
+<div class="trust reveal">
+  <div class="container">
+    <div class="trust-label">Trusted by teams building what's next</div>
+    <div class="marquee"><div class="marquee-track" id="marqueeTrack">
+      <span>QUANTELLA</span><span>ORBIT LABS</span><span>NEXFRAME</span><span>VERTEX WORKS</span><span>HALO SYSTEMS</span><span>ARCFORGE</span><span>PRISMATIC</span><span>IONWAVE</span>
+      <span>QUANTELLA</span><span>ORBIT LABS</span><span>NEXFRAME</span><span>VERTEX WORKS</span><span>HALO SYSTEMS</span><span>ARCFORGE</span><span>PRISMATIC</span><span>IONWAVE</span>
+    </div></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section>
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat-card"><b><span data-count="128">0</span><span class="plus">+</span></b><span>Countries Served</span></div>
+      <div class="stat-card"><b><span data-count="14">0</span>M<span class="plus">+</span></b><span>Devices Shipped</span></div>
+      <div class="stat-card"><b><span data-count="99" data-suffix=".8%">0</span></b><span>Customer Satisfaction</span></div>
+      <div class="stat-card"><b><span data-count="24">0</span>/7</b><span>Global Support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow"><span class="node"></span>Featured Products</div>
+        <h2>Engineered for every kind of power user</h2>
+        <p>From ultraportables to full gaming rigs — filter, compare and buy in a few clicks.</p>
+      </div>
+      <a href="#" class="section-link">View full catalog <i data-lucide="arrow-right"></i></a>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-filter="all">All</button>
+      <button class="tab-btn" data-filter="new">New Arrivals</button>
+      <button class="tab-btn" data-filter="best">Best Sellers</button>
+      <button class="tab-btn" data-filter="laptop">Laptops</button>
+      <button class="tab-btn" data-filter="ai">AI Devices</button>
+      <button class="tab-btn" data-filter="desk">Desktops</button>
+    </div>
+
+    <div class="grid-products stagger reveal" id="productGrid"><!-- injected by JS --></div>
+
+    <div class="view-more-wrap reveal">
+      <a href="#" class="pill ghost">Load More Products <i data-lucide="chevron-down"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- GAMING ZONE -->
+<section class="gaming" id="gaming">
+  <div class="container gaming-grid">
+    <div class="reveal">
+      <div class="rig">
+        <div class="rgb-ring"></div>
+        <svg viewBox="0 0 300 220" fill="none">
+          <defs><linearGradient id="rigg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16332a"/><stop offset="1" stop-color="#05130d"/></linearGradient></defs>
+          <rect x="30" y="15" width="240" height="150" rx="12" fill="url(#rigg)" stroke="#4dffa3" stroke-opacity=".55"/>
+          <rect x="44" y="28" width="212" height="120" rx="6" fill="#04120b" stroke="#4dffa3" stroke-opacity=".3"/>
+          <rect x="56" y="42" width="90" height="6" rx="3" fill="#4dffa3"/>
+          <rect x="56" y="58" width="60" height="6" rx="3" fill="#7d8f86"/>
+          <circle cx="205" cy="95" r="26" fill="none" stroke="#ff6bcb" stroke-width="2"/>
+          <circle cx="205" cy="95" r="14" fill="none" stroke="#4dffa3" stroke-width="2"/>
+          <path d="M14 178 L286 178 L268 200 L32 200 Z" fill="#0a1f16" stroke="#4dffa3" stroke-opacity=".35"/>
+        </svg>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow"><span class="node"></span>Gaming Zone</div>
+      <h2 style="font-size:clamp(28px,3.6vw,42px); margin-bottom:14px;">Built for frame‑perfect victories</h2>
+      <p style="color:var(--silver); max-width:480px; margin-bottom:6px;">The Nova X‑Series pairs Hyper‑Core silicon with adaptive RGB cooling — tuned per‑game, not just per spec sheet.</p>
+
+      <div class="spec-chip-row">
+        <div class="spec-chip"><i data-lucide="zap"></i>240Hz Display</div>
+        <div class="spec-chip"><i data-lucide="thermometer"></i>Vapor Cooling</div>
+        <div class="spec-chip"><i data-lucide="wifi"></i>Wi‑Fi 7</div>
+        <div class="spec-chip"><i data-lucide="palette"></i>16.8M RGB</div>
+      </div>
+
+      <div class="bench">
+        <div class="bench-row"><span>Skyfall Arena</span><div class="bench-bar"><div class="bench-fill" data-w="96"></div></div><span>238 FPS</span></div>
+        <div class="bench-row"><span>Nightfall Ops</span><div class="bench-bar"><div class="bench-fill" data-w="88"></div></div><span>212 FPS</span></div>
+        <div class="bench-row"><span>Rally Circuit X</span><div class="bench-bar"><div class="bench-fill" data-w="92"></div></div><span>221 FPS</span></div>
+        <div class="bench-row"><span>Voidstriker</span><div class="bench-bar"><div class="bench-fill" data-w="80"></div></div><span>190 FPS</span></div>
+      </div>
+
+      <a href="#products" class="pill" style="margin-top:30px;">Shop Gaming Laptops <i data-lucide="arrow-up-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- AI TECHNOLOGY -->
+<section id="ai">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow"><span class="node"></span>AI Technology</div>
+        <h2>Intelligence woven into every device</h2>
+        <p>ASER Intelligence learns how you work, adapts performance in real time, and keeps you a step ahead.</p>
+      </div>
+    </div>
+
+    <div class="ai-grid stagger reveal">
+      <div class="ai-card" style="--i:0"><div class="ai-icon"><i data-lucide="brain-circuit"></i></div><h3>Adaptive Performance</h3><p>Neural load‑balancing shifts power between CPU, GPU and NPU based on what you're actually doing.</p></div>
+      <div class="ai-card" style="--i:1"><div class="ai-icon"><i data-lucide="mic-2"></i></div><h3>Voice‑First Control</h3><p>Full voice search and device control, tuned for noisy rooms and quiet studios alike.</p></div>
+      <div class="ai-card" style="--i:2"><div class="ai-icon"><i data-lucide="shield-check"></i></div><h3>On‑Device Privacy</h3><p>Sensitive AI workloads stay on‑device — nothing leaves the machine unless you choose to sync it.</p></div>
+      <div class="ai-card" style="--i:3"><div class="ai-icon"><i data-lucide="sparkles"></i></div><h3>Generative Studio</h3><p>Built‑in creative tools for image, code and writing generation — accelerated by the on‑board NPU.</p></div>
+      <div class="ai-card" style="--i:4"><div class="ai-icon"><i data-lucide="activity"></i></div><h3>Predictive Maintenance</h3><p>Devices flag failing components before they fail, and schedule service automatically.</p></div>
+      <div class="ai-card" style="--i:5"><div class="ai-icon"><i data-lucide="rocket"></i></div><h3>Future Innovations</h3><p>Continuous OTA model upgrades mean your device gets smarter long after you buy it.</p></div>
+    </div>
+
+    <div class="ai-assist reveal">
+      <div>
+        <span style="display:flex; align-items:center; gap:10px; margin-bottom:10px;"><span class="pulse-dot"></span><span style="font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--neon-2); font-weight:700;">ASER Assistant · Online</span></span>
+        <h3>Meet your on‑device AI assistant</h3>
+        <p>Ask it to optimize battery for a flight, summarize your day, or launch your gaming profile — all with one wake word.</p>
+      </div>
+      <a href="#" class="pill">Try the Demo <i data-lucide="arrow-up-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section class="biz" id="business">
+  <div class="container biz-grid">
+    <div class="reveal">
+      <div class="eyebrow"><span class="node"></span>Business Solutions</div>
+      <h2 style="font-size:clamp(28px,3.4vw,40px);">Enterprise hardware, managed end‑to‑end</h2>
+      <div class="biz-list">
+        <div class="biz-item"><span class="node"></span><div><h4>Enterprise Laptops &amp; Desktops</h4><p>Fleet‑ready devices with centralized provisioning and asset tracking.</p></div></div>
+        <div class="biz-item"><span class="node"></span><div><h4>Cloud &amp; Hybrid Solutions</h4><p>Seamless sync between on‑prem infrastructure and ASER Cloud.</p></div></div>
+        <div class="biz-item"><span class="node"></span><div><h4>Security Solutions</h4><p>Zero‑trust device security with hardware‑level encryption by default.</p></div></div>
+        <div class="biz-item"><span class="node"></span><div><h4>IT Management</h4><p>One dashboard for updates, diagnostics and lifecycle across every device.</p></div></div>
+      </div>
+      <a href="#contact" class="pill" style="margin-top:30px;">Talk to Sales <i data-lucide="arrow-up-right"></i></a>
+    </div>
+    <div class="biz-panel reveal">
+      <div class="eyebrow"><span class="node"></span>Fleet Dashboard</div>
+      <h3 style="font-size:20px;">Real‑time device intelligence</h3>
+      <p style="color:var(--silver); font-size:13.5px; margin-top:6px;">Live health, security and performance across your entire organization.</p>
+      <div class="metric-row">
+        <div class="metric"><b>3,420</b><span>Managed Devices</span></div>
+        <div class="metric"><b>99.97%</b><span>Fleet Uptime</span></div>
+        <div class="metric"><b>0</b><span>Active Threats</span></div>
+        <div class="metric"><b>4.2m</b><span>Avg. Deploy Time</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow"><span class="node"></span>Customer Reviews</div><h2>Loved by builders, gamers &amp; teams</h2></div>
+    </div>
+    <div class="review-grid stagger reveal">
+      <div class="review-card" style="--i:0">
+        <div class="review-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p>"Switched our whole design team to the Aura 15 — battery life alone paid for itself in a month."</p>
+        <div class="review-who"><div class="avatar">MK</div><div><b>Maya Kapoor</b><span>Creative Director</span></div></div>
+      </div>
+      <div class="review-card" style="--i:1">
+        <div class="review-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+        <p>"The Nova X14 runs cool even after six hours of ranked play. RGB sync with my setup is a nice touch."</p>
+        <div class="review-who"><div class="avatar">DR</div><div><b>Diego Ramos</b><span>Esports Player</span></div></div>
+      </div>
+      <div class="review-card" style="--i:2">
+        <div class="review-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star-half"></i></div>
+        <p>"IT management dashboard alone saved us two full‑time hires. Deployment across 400 devices took a day."</p>
+        <div class="review-who"><div class="avatar">SL</div><div><b>Sara Lindqvist</b><span>Head of IT</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow"><span class="node"></span>From the Blog</div><h2>Technology news &amp; guides</h2></div>
+      <a href="#" class="section-link">Visit the blog <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="blog-grid stagger reveal">
+      <div class="blog-card" style="--i:0">
+        <div class="blog-img b1"><span class="blog-cat">AI Updates</span></div>
+        <div class="blog-body"><h4>Inside ASER Intelligence: how on‑device AI actually works</h4><p>A look at the NPU pipeline powering real‑time adaptation.</p><div class="blog-meta"><span>Aug 04, 2026</span><span>6 min read</span></div></div>
+      </div>
+      <div class="blog-card" style="--i:1">
+        <div class="blog-img b2"><span class="blog-cat">Buying Guide</span></div>
+        <div class="blog-body"><h4>Choosing the right laptop in 2026: a no‑nonsense guide</h4><p>What actually matters when you're comparing specs.</p><div class="blog-meta"><span>Jul 27, 2026</span><span>8 min read</span></div></div>
+      </div>
+      <div class="blog-card" style="--i:2">
+        <div class="blog-img b3"><span class="blog-cat">Gaming Tips</span></div>
+        <div class="blog-body"><h4>Squeezing extra FPS out of the Nova X‑Series</h4><p>Five settings most players never touch.</p><div class="blog-meta"><span>Jul 19, 2026</span><span>5 min read</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section>
+  <div class="container">
+    <div class="newsletter reveal">
+      <div class="eyebrow" style="justify-content:center;"><span class="node"></span>Stay in the loop</div>
+      <h2>Get product drops &amp; AI news first</h2>
+      <p>One email a week. No spam, unsubscribe anytime.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="you@email.com" required>
+        <button class="pill" type="submit">Subscribe <i data-lucide="send"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow"><span class="node"></span>Contact</div><h2>Let's build your next setup</h2><p>Sales, support or partnerships — our team replies within one business day.</p></div>
+    </div>
+    <div class="biz-grid" style="align-items:flex-start;">
+      <div class="biz-panel reveal">
+        <div style="display:grid; gap:16px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <input class="cf" placeholder="Full name" style="grid-column:span 1;">
+            <input class="cf" placeholder="Email address">
+          </div>
+          <input class="cf" placeholder="Subject">
+          <textarea class="cf" rows="4" placeholder="Tell us what you need..."></textarea>
+          <button class="pill" type="button" id="contactSend" style="justify-self:start;">Send Message <i data-lucide="send"></i></button>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="biz-item" style="margin-bottom:22px;"><span class="node"></span><div><h4>Head Office</h4><p>221 Circuit Avenue, Innovation District, Singapore 018956</p></div></div>
+        <div class="biz-item" style="margin-bottom:22px;"><span class="node"></span><div><h4>Email</h4><p>hello@asertechnology.com</p></div></div>
+        <div class="biz-item" style="margin-bottom:22px;"><span class="node"></span><div><h4>Phone</h4><p>+65 3105 8842</p></div></div>
+        <div class="biz-item" style="margin-bottom:22px;"><span class="node"></span><div><h4>Follow us</h4>
+          <div class="foot-social">
+            <a href="#"><i data-lucide="instagram"></i></a><a href="#"><i data-lucide="twitter"></i></a><a href="#"><i data-lucide="youtube"></i></a><a href="#"><i data-lucide="linkedin"></i></a>
+          </div>
+        </div></div>
+        <div style="border-radius:18px; overflow:hidden; border:1px solid var(--glass-brd); height:180px; position:relative; background:
+          repeating-linear-gradient(45deg, rgba(77,255,163,.05) 0 2px, transparent 2px 14px), var(--forest-2);
+          display:grid; place-items:center;">
+          <div style="text-align:center; color:var(--silver-dim); font-size:12.5px;"><i data-lucide="map-pin" style="width:22px;height:22px;color:var(--neon); margin-bottom:6px;"></i><br>Map preview · Innovation District</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>.cf{background:var(--void); border:1px solid var(--glass-brd); border-radius:12px; padding:13px 15px; color:var(--white); font-family:var(--font-b); font-size:13.5px; outline:none; width:100%;} .cf:focus{border-color:var(--neon);}</style>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="logo"><span class="mark"><span></span></span><span><b>ASER</b><span class="dim">TECHNOLOGY</span></span></a>
+        <p>Innovation That Powers Your Future. Premium laptops, gaming rigs and AI‑driven devices engineered for what's next.</p>
+        <div class="foot-social">
+          <a href="#"><i data-lucide="instagram"></i></a><a href="#"><i data-lucide="twitter"></i></a><a href="#"><i data-lucide="youtube"></i></a><a href="#"><i data-lucide="linkedin"></i></a><a href="#"><i data-lucide="facebook"></i></a>
+        </div>
+      </div>
+      <div class="foot-col"><h5>Categories</h5><ul>
+        <li><a href="#products">Laptops</a></li><li><a href="#gaming">Gaming Laptops</a></li><li><a href="#products">Desktop PCs</a></li><li><a href="#gaming">Gaming Monitors</a></li><li><a href="#ai">AI Devices</a></li>
+      </ul></div>
+      <div class="foot-col"><h5>Support</h5><ul>
+        <li><a href="#">Driver Downloads</a></li><li><a href="#">Warranty Check</a></li><li><a href="#">Product Registration</a></li><li><a href="#">Service Centers</a></li><li><a href="#">FAQs</a></li>
+      </ul></div>
+      <div class="foot-col"><h5>Company</h5><ul>
+        <li><a href="#about">About Us</a></li><li><a href="#">Leadership</a></li><li><a href="#">Careers</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div class="foot-col"><h5>Stay updated</h5>
+        <p style="font-size:12.8px; color:var(--silver); margin-bottom:12px;">Product drops, AI news, once a week.</p>
+        <form class="news-form" style="max-width:none;" onsubmit="return false;">
+          <input type="email" placeholder="you@email.com">
+          <button class="pill ghost" type="submit" style="padding:12px 16px;"><i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p id="copyYear">© 2026 ASER Technology. All rights reserved.</p>
+      <div class="legal">
+        <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Careers</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING UTILITIES -->
+<div class="fab-stack">
+  <button class="fab top" id="topBtn" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+  <button class="fab chat" id="chatBtn" aria-label="Live chat"><i data-lucide="message-circle"></i></button>
+</div>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head"><div class="mark" style="width:26px;height:26px;border-radius:7px;background:linear-gradient(145deg,var(--neon),var(--neon-dim));display:grid;place-items:center;"><span style="width:7px;height:7px;background:var(--void);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);"></span></div><div><b>ASER Support</b><br><span><span class="pulse-dot" style="width:7px;height:7px;"></span>Online now</span></div></div>
+  <div class="chat-body">
+    <div class="chat-msg">Hi! I'm the ASER assistant. Ask about orders, warranty or product picks.</div>
+  </div>
+  <div class="chat-foot"><input type="text" placeholder="Type a message..." id="chatInput"><button id="chatSend"><i data-lucide="send"></i></button></div>
+</div>
+
+<div class="toast" id="toast"><i data-lucide="check-circle"></i><span id="toastMsg">Added to wishlist</span></div>
+
+<script>
+/* ---------- product data ---------- */
+const svgDevices = {
+  laptop:`<svg viewBox="0 0 200 140" fill="none"><rect x="26" y="8" width="148" height="92" rx="8" fill="#0d2417" stroke="#4dffa3" stroke-opacity=".5"/><rect x="34" y="16" width="132" height="76" rx="3" fill="#04120b"/><line x1="46" y1="32" x2="110" y2="32" stroke="#4dffa3" stroke-opacity=".5" stroke-width="2"/><line x1="46" y1="42" x2="90" y2="42" stroke="#7d8f86" stroke-opacity=".5" stroke-width="2"/><path d="M10 106 L190 106 L178 122 L22 122 Z" fill="#0a1f16" stroke="#4dffa3" stroke-opacity=".3"/></svg>`,
+  gaming:`<svg viewBox="0 0 200 140" fill="none"><rect x="24" y="8" width="152" height="92" rx="8" fill="#141f18" stroke="#4dffa3" stroke-opacity=".6"/><rect x="32" y="16" width="136" height="76" rx="3" fill="#04120b"/><circle cx="140" cy="55" r="18" fill="none" stroke="#ff6bcb" stroke-width="2"/><circle cx="140" cy="55" r="9" fill="none" stroke="#4dffa3" stroke-width="2"/><line x1="42" y1="30" x2="90" y2="30" stroke="#4dffa3" stroke-width="2"/><path d="M8 106 L192 106 L180 122 L20 122 Z" fill="#0a1f16" stroke="#ff6bcb" stroke-opacity=".3"/></svg>`,
+  desktop:`<svg viewBox="0 0 160 150" fill="none"><rect x="30" y="8" width="60" height="120" rx="8" fill="#0d2417" stroke="#4dffa3" stroke-opacity=".55"/><circle cx="60" cy="30" r="8" fill="none" stroke="#4dffa3" stroke-width="2"/><rect x="42" y="50" width="36" height="4" fill="#4dffa3" opacity=".6"/><rect x="42" y="60" width="36" height="4" fill="#7d8f86" opacity=".6"/><rect x="42" y="70" width="36" height="4" fill="#7d8f86" opacity=".6"/><rect x="98" y="40" width="40" height="60" rx="4" fill="#04120b" stroke="#4dffa3" stroke-opacity=".4"/></svg>`,
+  monitor:`<svg viewBox="0 0 200 130" fill="none"><rect x="20" y="10" width="160" height="96" rx="6" fill="#0d2417" stroke="#4dffa3" stroke-opacity=".55"/><rect x="28" y="18" width="144" height="80" rx="3" fill="#04120b"/><path d="M60 118 L140 118 L150 128 L50 128 Z" fill="#0a1f16"/><rect x="92" y="106" width="16" height="14" fill="#0a1f16"/></svg>`,
+  accessory:`<svg viewBox="0 0 160 140" fill="none"><path d="M40 70a40 40 0 0 1 80 0" stroke="#4dffa3" stroke-width="6" fill="none"/><rect x="26" y="66" width="20" height="34" rx="8" fill="#0d2417" stroke="#4dffa3" stroke-opacity=".5"/><rect x="114" y="66" width="20" height="34" rx="8" fill="#0d2417" stroke="#4dffa3" stroke-opacity=".5"/></svg>`,
+  ai:`<svg viewBox="0 0 160 150" fill="none"><rect x="55" y="20" width="50" height="70" rx="18" fill="#0d2417" stroke="#4dffa3" stroke-opacity=".6"/><circle cx="80" cy="46" r="6" fill="#4dffa3"/><circle cx="80" cy="66" r="6" fill="#7d8f86"/><path d="M40 110 Q80 130 120 110" stroke="#4dffa3" stroke-width="2" fill="none" stroke-opacity=".5"/></svg>`,
+  display:`<svg viewBox="0 0 200 120" fill="none"><rect x="14" y="10" width="172" height="90" rx="6" fill="#0d2417" stroke="#4dffa3" stroke-opacity=".55"/><rect x="22" y="18" width="156" height="74" rx="3" fill="#04120b"/><circle cx="100" cy="55" r="22" fill="none" stroke="#4dffa3" stroke-opacity=".5" stroke-width="2"/></svg>`,
+  projector:`<svg viewBox="0 0 200 110" fill="none"><rect x="30" y="30" width="120" height="50" rx="14" fill="#0d2417" stroke="#4dffa3" stroke-opacity=".55"/><circle cx="150" cy="55" r="16" fill="none" stroke="#4dffa3" stroke-width="3"/><circle cx="150" cy="55" r="7" fill="#4dffa3" opacity=".5"/><path d="M170 55 L200 30 M170 55 L200 80" stroke="#4dffa3" stroke-opacity=".3" stroke-dasharray="4 4"/></svg>`
+};
+
+const products = [
+  {cat:'laptop', tag:'new', name:'Aura 15 Ultraslim', desc:'14.9mm titanium chassis, 22h battery, whisper‑quiet fans.', feats:['Hyper‑Core i9','32GB RAM','2K OLED'], price:'$1,499', old:'$1,699', rating:4.8, svg:'laptop'},
+  {cat:'laptop best', tag:'hot', name:'Vantage Pro 16', desc:'Business‑grade durability meets creator‑grade colour.', feats:['MIL‑SPEC','1TB SSD','Fingerprint'], price:'$1,299', rating:4.6, svg:'laptop'},
+  {cat:'laptop new', tag:'new', name:'Nova X14 Gaming', desc:'Liquid‑cooled RGB gaming beast in a 14" shell.', feats:['RTX‑Class GPU','240Hz','16.8M RGB'], price:'$1,899', rating:4.9, svg:'gaming'},
+  {cat:'desk', tag:'sale', name:'Forge Tower R7', desc:'Modular desktop built for render farms and raids alike.', feats:['Liquid Cool','2TB NVMe','Tool‑less'], price:'$2,199', old:'$2,499', rating:4.7, svg:'desktop'},
+  {cat:'best', tag:'hot', name:'Halo 27 Gaming Monitor', desc:'240Hz curved panel with near‑zero input lag.', feats:['1ms GTG','HDR600','G‑Sync Ready'], price:'$449', rating:4.8, svg:'monitor'},
+  {cat:'ai new', tag:'new', name:'ASER Aria Speaker', desc:'On‑device AI assistant with studio‑grade sound.', feats:['Voice AI','Privacy Mode','Multi‑room'], price:'$199', rating:4.5, svg:'ai'},
+  {cat:'best', tag:'', name:'Orbit Wireless Buds', desc:'Adaptive noise cancelling tuned by on‑device AI.', feats:['ANC','30h Battery','IPX5'], price:'$129', rating:4.4, svg:'accessory'},
+  {cat:'ai desk', tag:'', name:'Vertex Smart Display', desc:'AI‑curated dashboards for your desk or wall.', feats:['21.5" 4K','Touch','Voice Ready'], price:'$379', rating:4.3, svg:'display'},
+];
+
+const grid = document.getElementById('productGrid');
+function renderProducts(filter='all'){
+  grid.innerHTML = products
+    .filter(p => filter==='all' ? true : p.cat.includes(filter))
+    .map((p,i)=>`
+    <div class="p-card" style="--i:${i}" data-tilt>
+      ${p.tag ? `<span class="tag ${p.tag}">${p.tag}</span>` : ''}
+      <div class="fav-cmp">
+        <button class="fav-btn" aria-label="Wishlist"><i data-lucide="heart"></i></button>
+        <button class="cmp-btn" aria-label="Compare"><i data-lucide="repeat"></i></button>
+      </div>
+      <div class="p-stage">${svgDevices[p.svg]}</div>
+      <div class="p-cat">${p.svg}</div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-desc">${p.desc}</div>
+      <div class="p-feats">${p.feats.map(f=>`<span>${f}</span>`).join('')}</div>
+      <div class="p-rating"><span class="stars">${'<i data-lucide="star"></i>'.repeat(Math.round(p.rating))}</span>${p.rating}</div>
+      <div class="p-foot">
+        <div class="p-price">${p.price}${p.old ? `<span class="old">${p.old}</span>`:''}</div>
+        <button class="p-buy buy-btn"><i data-lucide="shopping-cart"></i>Buy Now</button>
+      </div>
+    </div>`).join('');
+  lucide.createIcons();
+  attachCardEvents();
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+  });
+});
+
+/* ---------- toast ---------- */
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toastMsg');
+let toastTimer;
+function showToast(msg){
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove('show'), 2200);
+}
+
+/* ---------- cart / wishlist counters ---------- */
+let cartCount = 0, wishCount = 0;
+const cartCountEl = document.getElementById('cartCount');
+const wishCountEl = document.getElementById('wishCount');
+
+function attachCardEvents(){
+  document.querySelectorAll('.fav-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const active = btn.classList.toggle('active');
+      wishCount += active ? 1 : -1;
+      wishCountEl.textContent = wishCount;
+      showToast(active ? 'Added to wishlist' : 'Removed from wishlist');
+    });
+  });
+  document.querySelectorAll('.cmp-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const active = btn.classList.toggle('active');
+      showToast(active ? 'Added to compare' : 'Removed from compare');
+    });
+  });
+  document.querySelectorAll('.buy-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      cartCount += 1;
+      cartCountEl.textContent = cartCount;
+      showToast('Added to cart');
+    });
+    });
+  document.querySelectorAll('[data-tilt]').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5;
+      const y = (e.clientY - r.top)/r.height - .5;
+      card.style.transform = `perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+  });
+}
+
+/* ---------- nav scroll ---------- */
+const header = document.getElementById('siteHeader');
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', ()=>{
+  header.classList.toggle('scrolled', window.scrollY > 40);
+  topBtn.classList.toggle('show', window.scrollY > 700);
+});
+topBtn.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ---------- theme toggle ---------- */
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', ()=>{
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  themeBtn.innerHTML = isLight ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>';
+  lucide.createIcons();
+});
+
+/* ---------- search overlay + voice ---------- */
+const searchOv = document.getElementById('searchOv');
+document.getElementById('searchOpen').addEventListener('click', ()=>searchOv.classList.add('open'));
+document.getElementById('searchClose').addEventListener('click', ()=>searchOv.classList.remove('open'));
+searchOv.addEventListener('click', e=>{ if(e.target===searchOv) searchOv.classList.remove('open'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') searchOv.classList.remove('open'); });
+document.querySelectorAll('.search-tags span').forEach(tag=>{
+  tag.style.cursor='pointer';
+  tag.addEventListener('click', ()=> document.getElementById('searchInput').value = tag.textContent);
+});
+const micBtn = document.getElementById('micBtn');
+micBtn.addEventListener('click', ()=>{
+  micBtn.classList.toggle('listening');
+  if(micBtn.classList.contains('listening')){
+    showToast('Listening…');
+    setTimeout(()=>{ micBtn.classList.remove('listening'); }, 2200);
+  }
+});
+
+/* ---------- burger / mobile nav ---------- */
+document.getElementById('burgerBtn').addEventListener('click', ()=>{
+  document.getElementById('searchOpen').click();
+});
+
+/* ---------- chat panel ---------- */
+const chatBtn = document.getElementById('chatBtn');
+const chatPanel = document.getElementById('chatPanel');
+chatBtn.addEventListener('click', ()=>chatPanel.classList.toggle('open'));
+document.getElementById('chatSend').addEventListener('click', sendChat);
+document.getElementById('chatInput').addEventListener('keydown', e=>{ if(e.key==='Enter') sendChat(); });
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  if(!input.value.trim()) return;
+  const body = document.querySelector('.chat-body');
+  const msg = document.createElement('div');
+  msg.className='chat-msg'; msg.style.alignSelf='flex-end'; msg.style.background='var(--neon)'; msg.style.color='#03150c'; msg.style.borderRadius='12px 12px 2px 12px';
+  msg.textContent = input.value;
+  body.appendChild(msg);
+  input.value='';
+  body.scrollTop = body.scrollHeight;
+  setTimeout(()=>{
+    const reply = document.createElement('div');
+    reply.className='chat-msg';
+    reply.textContent = "Thanks! A specialist will follow up shortly — meanwhile, check our FAQ for instant answers.";
+    body.appendChild(reply);
+    body.scrollTop = body.scrollHeight;
+  },700);
+}
+
+/* ---------- newsletter / contact form ---------- */
+document.getElementById('newsForm').addEventListener('submit', e=>{
+  e.preventDefault(); showToast('Subscribed! Check your inbox.'); e.target.reset();
+});
+document.getElementById('contactSend').addEventListener('click', ()=>showToast('Message sent — we will reply within 24h.'));
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- animated counters ---------- */
+function animateCount(el){
+  const target = parseFloat(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const dur = 1600; let start = null;
+  function step(ts){
+    if(!start) start = ts;
+    const p = Math.min((ts-start)/dur, 1);
+    const val = (target * (1 - Math.pow(1-p,3)));
+    el.textContent = (target % 1 !== 0 ? val.toFixed(1) : Math.floor(val)) + suffix;
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const counterIO = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){ animateCount(en.target); counterIO.unobserve(en.target); }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>counterIO.observe(el));
+
+/* ---------- benchmark bars ---------- */
+const benchIO = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.querySelectorAll('.bench-fill').forEach(b=> b.style.width = b.dataset.w + '%');
+      benchIO.unobserve(en.target);
+    }
+  });
+},{threshold:.4});
+document.querySelectorAll('.bench').forEach(el=>benchIO.observe(el));
+
+/* ---------- preloader ---------- */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>document.getElementById('preloader').classList.add('done'), 500);
+});
+
+/* ---------- init ---------- */
+renderProducts('all');
+lucide.createIcons();
+</script>
+</body>
+</html>
